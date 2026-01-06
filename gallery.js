@@ -77,12 +77,26 @@ const imageLinks = images.map(image => ({
 const galleryImages = imageLinks
   .map(
     ({ preview, original, description }) =>
-    `<li><a href="${original}"><img src="${preview}" alt="${description}"></a></li>`
+  `<li class="gallery-item"><a class="gallery-link" href="${original}"><img class="gallery-image" src="${preview}" data-source="${original}" alt="${description}"></a></li>`
   )
   .join("");
 
 gallery.insertAdjacentHTML("afterbegin", galleryImages);
 
-gallery.addEventListener("click", handleClick);
+gallery.addEventListener("click", (event) => {
+  event.preventDefault();
+  const clickedImageUrl = event.target.dataset.source;
+  const instance = basicLightbox.create(`
+    <img src="${clickedImageUrl}" width="1112" height="640">
+`);
+  instance.show();
 
-  
+  const handleEsc = (event) => {
+    if (event.key === 'Escape') {
+      instance.close();
+      document.removeEventListener("keydown", handleEsc);
+    }
+  };
+
+  document.addEventListener("keydown", handleEsc);
+});
