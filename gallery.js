@@ -85,6 +85,11 @@ gallery.insertAdjacentHTML("afterbegin", galleryImages);
 
 gallery.addEventListener("click", (event) => {
   event.preventDefault();
+
+  if (event.target.nodeName !== "IMG") {
+    return;
+  };
+
   const clickedImageUrl = event.target.dataset.source;
   const instance = basicLightbox.create(`
     <img src="${clickedImageUrl}" width="1112" height="640">
